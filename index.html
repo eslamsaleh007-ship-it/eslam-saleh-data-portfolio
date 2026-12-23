@@ -248,17 +248,52 @@ section{padding-top:64px}
 .cred dd span{display:block;color:var(--muted);font-weight:400;font-size:.93rem;margin-top:1px}
 
 /* ---------- contact ---------- */
-.contact-panel{padding:36px}
+.contact-panel{padding:36px;display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"intro form" "links form";column-gap:44px;align-items:start}
+.contact-intro{grid-area:intro}
 .contact-panel h2{font-family:var(--disp);font-size:clamp(2rem,4.6vw,3.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.12;max-width:14em;margin-top:10px}
 [dir="rtl"] .contact-panel h2{letter-spacing:0;line-height:1.3}
 .contact-panel h2 .hl{color:var(--accent)}
-.contact-panel > p{color:var(--muted);margin-top:14px;max-width:38em}
-.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.contact-intro p{color:var(--muted);margin-top:14px;max-width:38em}
+.contact-links{grid-area:links;display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
 .contact-links a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;padding:16px 20px;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:10px;font-weight:600;transition:border-color .15s,background .15s}
 .contact-links a:hover{border-color:var(--accent)}
 .contact-links a small{display:block;font-size:.87rem;font-weight:400;color:var(--muted);margin-top:1px;word-break:break-all}
 .contact-links svg{width:16px;height:16px;flex:none;color:var(--faint)}
 .contact-links a:hover svg{color:var(--accent)}
+
+/* ---------- contact form ---------- */
+.contact-form-wrap{grid-area:form;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:28px;scroll-margin-top:calc(var(--top-h) + 18px)}
+.contact-form-wrap h3{font-family:var(--disp);font-size:1.45rem;font-weight:700;line-height:1.25}
+.contact-form-wrap .form-sub{color:var(--muted);font-size:.95rem;margin-top:6px}
+.contact-form{margin-top:22px;display:flex;flex-direction:column;gap:18px}
+.field label,.field .field-label{display:block;font-size:.92rem;font-weight:600;margin-bottom:8px}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;padding:13px 15px;min-height:52px;transition:border-color .15s}
+.field textarea{min-height:132px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field input:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#e5534b}
+.field-error{display:none;color:#ff8a80;font-size:.88rem;margin-top:7px}
+.field-error.show{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--panel-2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:11px 18px;font-size:.93rem;font-weight:600;min-height:46px;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--faint);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.form-send{width:100%;min-height:56px;font-size:1rem}
+.form-send[disabled]{opacity:.6;cursor:wait}
+.form-status{display:none;border-radius:10px;padding:16px 18px;font-size:.95rem;line-height:1.55}
+.form-status.show{display:block}
+.form-status.error{background:rgba(229,83,75,.1);border:1px solid rgba(229,83,75,.55);color:#ffb4ab}
+.form-status.error a{color:var(--text);font-weight:600;border-bottom:1px solid var(--accent);word-break:break-all}
+.form-success{display:none;text-align:center;padding:26px 10px 14px}
+.form-success.show{display:block}
+.form-success .ok{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.form-success .ok svg{width:28px;height:28px;color:var(--accent-ink)}
+.form-success h4{font-family:var(--disp);font-size:1.35rem;font-weight:700}
+.form-success p{color:var(--muted);margin-top:8px}
+.form-success .btn{margin-top:20px}
+.services-cta{margin-top:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.services-cta .cta-t{font-family:var(--disp);font-size:1.2rem;font-weight:600}
+.services-cta .cta-s{font-size:.94rem;color:var(--muted);margin-top:3px}
 footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:.9rem}
 footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
 
@@ -273,6 +308,9 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
 
 /* ---------- tablet ---------- */
 @media (max-width:1180px){
+  .contact-panel{grid-template-columns:1fr;grid-template-areas:"intro" "form" "links"}
+  .contact-form-wrap{margin-top:30px}
+  .contact-links{grid-template-columns:1fr 1fr}
   .report-grid{grid-template-columns:1fr 1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .services-grid{grid-template-columns:1fr}
@@ -328,7 +366,10 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
   .cred div{grid-template-columns:1fr;gap:3px;padding:15px 0}
   .about-main{padding:22px}
   .contact-panel{padding:24px 20px}
-  .contact-links{grid-template-columns:1fr}
+  .contact-links{grid-template-columns:1fr;margin-top:24px}
+  .contact-form-wrap{padding:22px 18px;margin-top:24px}
+  .services-cta{flex-direction:column;align-items:stretch;padding:20px}
+  .services-cta .btn{width:100%;min-height:54px}
   .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(29,31,36,.97);border-top:1px solid var(--line);padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:8px;font-size:.72rem;font-weight:600;color:var(--faint);min-height:52px;justify-content:center}
   .bottom-nav a svg{width:20px;height:20px}
@@ -422,7 +463,9 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
       <div class="hero-ctas">
         <a class="btn" href="#projects"><span data-i18n="ov_cta_projects">See selected work</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
-        <a class="btn btn-ghost" href="#services" data-i18n="ov_cta_services">See services</a>
+        <a class="btn btn-ghost" href="#contact" data-goto-form>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="cta_send">Send a message</span></a>
       </div>
 
       <div class="kpis">
@@ -503,6 +546,16 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
         <div class="skill-row"><h4 data-i18n="sk3_t">Databases</h4><p><b>MySQL</b> · <b>SQL Server</b></p></div>
         <div class="skill-row"><h4 data-i18n="sk4_t">Programming</h4><p><b>Pandas</b> · <b>NumPy</b> · <b>Matplotlib</b></p></div>
       </div>
+
+      <div class="panel services-cta">
+        <div>
+          <p class="cta-t" data-i18n="serv_cta_t">Have a project like this in mind?</p>
+          <p class="cta-s" data-i18n="serv_cta_s">Send me a message from here — it takes a minute.</p>
+        </div>
+        <a class="btn" href="#contact" data-goto-form>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="cta_send">Send a message</span></a>
+      </div>
     </section>
 
     <section id="about">
@@ -526,9 +579,56 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
 
     <section id="contact">
       <div class="panel contact-panel">
-        <p class="label" data-i18n="contact_label">Contact</p>
-        <h2 data-i18n-html="contact_h2">Let's turn your data into <span class="hl">decisions.</span></h2>
-        <p data-i18n="contact_p">Have a project in mind, or a dataset that isn't answering your questions? Message me on whichever channel suits you.</p>
+        <div class="contact-intro">
+          <p class="label" data-i18n="contact_label">Contact</p>
+          <h2 data-i18n-html="contact_h2">Let's turn your data into <span class="hl">decisions.</span></h2>
+          <p data-i18n="contact_p">Have a project in mind, or a dataset that isn't answering your questions? Send a message right here — or reach me directly on whichever channel suits you.</p>
+        </div>
+
+        <div class="contact-form-wrap" id="contactFormWrap">
+          <h3 data-i18n="form_title">Send a message</h3>
+          <p class="form-sub" data-i18n="form_sub">Tell me about your project — it lands straight in my inbox.</p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cfName" data-i18n="f_name">Your name</label>
+              <input id="cfName" name="name" type="text" autocomplete="name" data-i18n-ph="f_name_ph" placeholder="e.g. Ahmed Samy" aria-describedby="cfNameErr">
+              <p class="field-error" id="cfNameErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="cfEmail" data-i18n="f_email">Your email</label>
+              <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@company.com" aria-describedby="cfEmailErr">
+              <p class="field-error" id="cfEmailErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <span class="field-label" id="cfTypeLabel" data-i18n="f_type">Project type</span>
+              <div class="chips" role="group" aria-labelledby="cfTypeLabel">
+                <button type="button" class="chip active" data-chip="Dashboard" aria-pressed="true" data-i18n="chip_dashboard">Dashboard</button>
+                <button type="button" class="chip" data-chip="Data analysis" aria-pressed="false" data-i18n="chip_analysis">Data analysis</button>
+                <button type="button" class="chip" data-chip="Freelance project" aria-pressed="false" data-i18n="chip_freelance">Freelance project</button>
+                <button type="button" class="chip" data-chip="Other" aria-pressed="false" data-i18n="chip_other">Other</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfMessage" data-i18n="f_msg">Message</label>
+              <textarea id="cfMessage" name="message" rows="5" data-i18n-ph="f_msg_ph" placeholder="What data do you have, and what decision should it help you make?" aria-describedby="cfMessageErr"></textarea>
+              <p class="field-error" id="cfMessageErr" role="alert"></p>
+            </div>
+            <p class="form-status error" id="cfStatus" role="alert"></p>
+            <button type="submit" class="btn form-send" id="cfSend">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span id="cfSendLabel" data-i18n="f_send">Send message</span>
+            </button>
+          </form>
+
+          <div class="form-success" id="cfSuccess" role="status">
+            <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h4 data-i18n="f_success_t">Message sent</h4>
+            <p data-i18n="f_success_p">Thank you — I'll get back to you soon.</p>
+            <button type="button" class="btn btn-ghost" id="cfAgain" data-i18n="f_again">Send another message</button>
+          </div>
+        </div>
+
         <div class="contact-links">
           <a href="mailto:eslamsaleh007@gmail.com"><span>Gmail<small>eslamsaleh007@gmail.com</small></span>
             <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -594,6 +694,7 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
   <div class="cs-in" id="csContent"></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 /* Case studies are written from Eslam's own LinkedIn posts for the
    eight published projects (source link kept small inside each case
@@ -641,8 +742,25 @@ en:{
   cred_focus_t:"Focus", cred_focus_v:"Data-driven business problem solving", cred_focus_s:"Dashboards designed for clarity and decision-making",
   contact_label:"Contact",
   contact_h2:'Let\'s turn your data into <span class="hl">decisions.</span>',
-  contact_p:"Have a project in mind, or a dataset that isn't answering your questions? Message me on whichever channel suits you.",
+  contact_p:"Have a project in mind, or a dataset that isn't answering your questions? Send a message right here — or reach me directly on whichever channel suits you.",
   c_wa_s:"Fastest way to reach me", c_li_s:"Case studies and updates",
+  cta_send:"Send a message",
+  serv_cta_t:"Have a project like this in mind?",
+  serv_cta_s:"Send me a message from here — it takes a minute.",
+  form_title:"Send a message",
+  form_sub:"Tell me about your project — it lands straight in my inbox.",
+  f_name:"Your name", f_name_ph:"e.g. Ahmed Samy",
+  f_email:"Your email",
+  f_type:"Project type",
+  chip_dashboard:"Dashboard", chip_analysis:"Data analysis", chip_freelance:"Freelance project", chip_other:"Other",
+  f_msg:"Message", f_msg_ph:"What data do you have, and what decision should it help you make?",
+  f_send:"Send message", f_sending:"Sending…",
+  f_err_name:"Please enter your name.",
+  f_err_email:"Please enter a valid email address.",
+  f_err_msg:"Please write a short message.",
+  f_error:"Something went wrong and your message didn't send. You can email me directly at",
+  f_success_t:"Message sent", f_success_p:"Thank you — I'll get back to you soon.",
+  f_again:"Send another message",
   footer_text:"Eslam Saleh · Data Analyst | Business Intelligence · Egypt",
   cs_back:"Selected work", cs_label:"Case study",
   cs_problem:"The problem", cs_data:"The data", cs_approach:"Approach & steps",
@@ -690,8 +808,25 @@ ar:{
   cred_focus_t:"التركيز", cred_focus_v:"حل مشكلات العمل بالبيانات", cred_focus_s:"لوحات مصممة للوضوح واتخاذ القرار",
   contact_label:"تواصل",
   contact_h2:'لنحوّل بياناتك إلى <span class="hl">قرارات.</span>',
-  contact_p:"عندك مشروع في بالك، أو بيانات لا تجيب عن أسئلتك؟ راسلني على القناة التي تناسبك.",
+  contact_p:"عندك مشروع في بالك، أو بيانات لا تجيب عن أسئلتك؟ ابعت رسالة من هنا على طول — أو كلمني مباشرة على القناة اللي تناسبك.",
   c_wa_s:"أسرع طريقة للوصول إليّ", c_li_s:"دراسات حالة وتحديثات",
+  cta_send:"ابعت رسالة",
+  serv_cta_t:"عندك مشروع زي ده في بالك؟",
+  serv_cta_s:"ابعتلي رسالة من هنا — الموضوع بياخد دقيقة.",
+  form_title:"ابعت رسالة",
+  form_sub:"احكيلي عن مشروعك — الرسالة توصلني على الإيميل مباشرة.",
+  f_name:"اسمك", f_name_ph:"مثال: أحمد سامي",
+  f_email:"إيميلك",
+  f_type:"نوع المشروع",
+  chip_dashboard:"لوحة Dashboard", chip_analysis:"تحليل بيانات", chip_freelance:"مشروع فريلانس", chip_other:"حاجة تانية",
+  f_msg:"الرسالة", f_msg_ph:"إيه البيانات اللي عندك، وإيه القرار اللي عاوزها تساعدك تاخده؟",
+  f_send:"ابعت الرسالة", f_sending:"بيتبعت…",
+  f_err_name:"من فضلك اكتب اسمك.",
+  f_err_email:"من فضلك اكتب إيميل صحيح.",
+  f_err_msg:"من فضلك اكتب رسالة قصيرة.",
+  f_error:"حصلت مشكلة ورسالتك ما اتبعتتش. تقدر تبعتلي مباشرة على",
+  f_success_t:"الرسالة اتبعتت", f_success_p:"شكرًا — هرد عليك قريب.",
+  f_again:"ابعت رسالة تانية",
   footer_text:"إسلام صالح · محلل بيانات | ذكاء الأعمال · مصر",
   cs_back:"الأعمال المختارة", cs_label:"دراسة حالة",
   cs_problem:"المشكلة / السؤال", cs_data:"البيانات", cs_approach:"المنهج والخطوات",
@@ -1146,6 +1281,131 @@ var PROJECTS = [
     }
   });
 
+  /* ----- contact form (EmailJS, same account as the old site) ----- */
+  var cfForm = document.getElementById("contactForm");
+  var cfName = document.getElementById("cfName");
+  var cfEmail = document.getElementById("cfEmail");
+  var cfMessage = document.getElementById("cfMessage");
+  var cfSend = document.getElementById("cfSend");
+  var cfSendLabel = document.getElementById("cfSendLabel");
+  var cfStatus = document.getElementById("cfStatus");
+  var cfSuccess = document.getElementById("cfSuccess");
+  var cfWrap = document.getElementById("contactFormWrap");
+  var cfChips = Array.prototype.slice.call(cfForm.querySelectorAll(".chip"));
+  var cfType = "Dashboard";
+  var cfSending = false;
+  var cfErrorShown = false;
+  var cfFields = [
+    { input: cfName, err: document.getElementById("cfNameErr"), key: "f_err_name",
+      valid: function(v){ return v.trim().length > 0; } },
+    { input: cfEmail, err: document.getElementById("cfEmailErr"), key: "f_err_email",
+      valid: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+    { input: cfMessage, err: document.getElementById("cfMessageErr"), key: "f_err_msg",
+      valid: function(v){ return v.trim().length > 0; } }
+  ];
+  try { if (window.emailjs) window.emailjs.init("lXN5aGplSkp3Jk1aE"); } catch (e) { /* send will surface the error state */ }
+
+  function cfSetChip(chip){
+    cfType = chip.getAttribute("data-chip");
+    cfChips.forEach(function(c){
+      var on = c === chip;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  cfChips.forEach(function(chip){
+    chip.addEventListener("click", function(){ cfSetChip(chip); });
+  });
+
+  function cfShowFieldError(f, show){
+    f.err.textContent = show ? t(f.key) : "";
+    f.err.classList.toggle("show", show);
+    if (show) f.input.setAttribute("aria-invalid", "true");
+    else f.input.removeAttribute("aria-invalid");
+  }
+  cfFields.forEach(function(f){
+    f.input.addEventListener("input", function(){
+      if (f.err.classList.contains("show") && f.valid(f.input.value)) cfShowFieldError(f, false);
+    });
+  });
+
+  function cfRenderStatus(){
+    if (!cfErrorShown) return;
+    cfStatus.innerHTML = t("f_error") +
+      ' <a href="mailto:eslamsaleh007@gmail.com">eslamsaleh007@gmail.com</a>';
+  }
+  function refreshFormTexts(){
+    cfFields.forEach(function(f){
+      if (f.err.classList.contains("show")) f.err.textContent = t(f.key);
+    });
+    cfRenderStatus();
+    if (cfSending) cfSendLabel.textContent = t("f_sending");
+  }
+
+  function cfFail(){
+    cfSending = false;
+    cfSend.disabled = false;
+    cfSendLabel.textContent = t("f_send");
+    cfErrorShown = true;
+    cfRenderStatus();
+    cfStatus.classList.add("show");
+  }
+  function cfDone(){
+    cfSending = false;
+    cfSend.disabled = false;
+    cfSendLabel.textContent = t("f_send");
+    cfForm.reset();
+    cfFields.forEach(function(f){ cfShowFieldError(f, false); });
+    cfSetChip(cfChips[0]);
+    cfForm.style.display = "none";
+    cfSuccess.classList.add("show");
+    document.getElementById("cfAgain").focus();
+  }
+
+  cfForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (cfSending) return;
+    var firstBad = null;
+    cfFields.forEach(function(f){
+      var ok = f.valid(f.input.value);
+      cfShowFieldError(f, !ok);
+      if (!ok && !firstBad) firstBad = f.input;
+    });
+    if (firstBad){ firstBad.focus(); return; }
+    cfErrorShown = false;
+    cfStatus.classList.remove("show");
+    cfSending = true;
+    cfSend.disabled = true;
+    cfSendLabel.textContent = t("f_sending");
+    if (!window.emailjs){ cfFail(); return; }
+    window.emailjs.send("Eslam_Analytics", "Eslam_Analytics", {
+      name: cfName.value.trim(),
+      email: cfEmail.value.trim(),
+      title: "New project inquiry — " + cfType,
+      message: cfMessage.value.trim()
+    }).then(cfDone, cfFail);
+  });
+
+  document.getElementById("cfAgain").addEventListener("click", function(){
+    cfSuccess.classList.remove("show");
+    cfForm.style.display = "";
+    cfName.focus();
+  });
+
+  /* "Send a message" CTAs: scroll straight to the form, focus Name */
+  document.querySelectorAll("[data-goto-form]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      if (cfSuccess.classList.contains("show")){
+        cfSuccess.classList.remove("show");
+        cfForm.style.display = "";
+      }
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      cfWrap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      window.setTimeout(function(){ cfName.focus({ preventScroll: true }); }, reduce ? 60 : 650);
+    });
+  });
+
   /* ----- language ----- */
   var crumb = document.getElementById("crumbSection");
   function setCrumb(){ if (crumb) crumb.textContent = t("nav_" + activeSection); }
@@ -1161,6 +1421,10 @@ var PROJECTS = [
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
       el.innerHTML = t(el.getAttribute("data-i18n-html"));
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    refreshFormTexts();
     document.querySelectorAll("[data-lang]").forEach(function(btn){
       var on = btn.getAttribute("data-lang") === lang;
       btn.classList.toggle("active", on);
