@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Eslam Saleh — Data Analyst &amp; BI Developer</title>
-<meta name="description" content="Eslam Saleh, Data Analyst & BI Developer based in Egypt. Excel, Power BI, Python & SQL dashboards and analysis.">
+<meta name="description" content="Eslam Saleh, Data Analyst & BI Developer based in Egypt. 30+ dashboards and analysis projects in Excel, Power BI, Python & SQL.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +109,8 @@ section{padding-top:64px}
 [dir="rtl"] .kpi .k-label{letter-spacing:0;text-transform:none;font-size:.85rem}
 .kpi .k-value{font-family:var(--disp);font-size:2.5rem;font-weight:700;line-height:1.15;margin-top:8px;letter-spacing:-.02em}
 [dir="rtl"] .kpi .k-value{letter-spacing:0}
+.kpi .k-value.num{direction:ltr}
+[dir="rtl"] .kpi .k-value.num{text-align:right}
 .kpi .k-sub{color:var(--muted);font-size:.9rem;margin-top:4px}
 .kpi .k-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-inline-end:8px;vertical-align:2px}
 .overview-grid{margin-top:16px}
@@ -145,7 +147,7 @@ section{padding-top:64px}
 .cs-back{display:inline-flex;align-items:center;gap:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.92rem;font-weight:600;min-height:44px;white-space:nowrap;transition:border-color .15s}
 .cs-back:hover{border-color:var(--accent)}
 .cs-back svg{width:15px;height:15px}
-.cs-count{color:var(--faint);font-size:.88rem;font-weight:600;direction:ltr}
+.cs-count{color:var(--faint);font-size:.88rem;font-weight:600}
 .cs-bar .spacer{flex:1}
 .cs-navbtns{display:flex;gap:8px}
 .cs-navbtns button{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--muted);transition:border-color .15s,color .15s}
@@ -402,23 +404,23 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
     <section class="overview" id="overview">
       <p class="label" data-i18n="ov_label">Overview · Egypt</p>
       <h1 data-i18n-html="ov_h1">Data Analyst &amp; <span class="hl">BI Developer</span></h1>
-      <p class="lead" data-i18n-html="ov_lead">I turn raw data into <b>clear decisions</b> with Excel, Power&nbsp;BI, Python and SQL — dashboards and analysis built around the question your business is asking.</p>
+      <p class="lead" data-i18n-html="ov_lead">I turn raw data into <b>clear decisions</b> with Excel, Power&nbsp;BI, Python and SQL — <b>30+ projects</b> built around the question your business is asking.</p>
       <div class="hero-ctas">
-        <a class="btn" href="#projects"><span data-i18n="ov_cta_projects">Open the projects</span>
+        <a class="btn" href="#projects"><span data-i18n="ov_cta_projects">See selected work</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
         <a class="btn btn-ghost" href="#services" data-i18n="ov_cta_services">See services</a>
       </div>
 
       <div class="kpis">
         <div class="panel kpi">
-          <div class="k-label" data-i18n="kpi1_label">Projects shown</div>
-          <div class="k-value num">10</div>
-          <div class="k-sub" data-i18n="kpi1_sub">Full case studies below</div>
+          <div class="k-label" data-i18n="kpi1_label">Projects built</div>
+          <div class="k-value num">30+</div>
+          <div class="k-sub">Excel · Power BI · Python · SQL</div>
         </div>
         <div class="panel kpi">
-          <div class="k-label" data-i18n="kpi2_label">Core tools</div>
-          <div class="k-value num">4</div>
-          <div class="k-sub">Excel · Power BI · Python · SQL</div>
+          <div class="k-label" data-i18n="kpi2_label">Selected case studies</div>
+          <div class="k-value num">10</div>
+          <div class="k-sub" data-i18n="kpi2_sub">Shown here in full</div>
         </div>
         <div class="panel kpi">
           <div class="k-label" data-i18n="kpi3_label">Based in</div>
@@ -447,9 +449,9 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
 
     <section id="projects">
       <div class="sec-head">
-        <p class="label" data-i18n="proj_label">Projects</p>
-        <h2 data-i18n="proj_title">Case studies</h2>
-        <p data-i18n="proj_intro">Open any project to read its full case study here — the question, the data, the approach, the key findings and the recommendation.</p>
+        <p class="label" data-i18n="proj_label">Selected work</p>
+        <h2 data-i18n="proj_title">Selected case studies</h2>
+        <p data-i18n="proj_intro">A selection from 30+ projects — more work available on request. Open any project to read its full case study here: the question, the data, the approach, the key findings and the recommendation.</p>
       </div>
       <div class="report-grid" id="reportGrid"></div>
     </section>
@@ -498,7 +500,7 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
         <div class="panel about-main">
           <p class="big" data-i18n-html="about_big">I'm a data analyst who starts with the <span class="hl">business question</span> — the charts come second.</p>
           <p class="body" data-i18n="about_p1">From cleaning a messy spreadsheet to building a dashboard people actually enjoy reading, my work has one goal: answers you can act on. My commerce background means I read numbers the way a manager does — looking for the decision hiding inside them.</p>
-          <p class="body" data-i18n="about_p2">I'm based in Egypt and open to freelance projects and collaboration.</p>
+          <p class="body" data-i18n="about_p2">The case studies above are a selection from my work — more is available on request. I'm based in Egypt and open to freelance projects and collaboration.</p>
         </div>
         <dl class="panel cred">
           <div><dt data-i18n="cred_edu_t">Education</dt><dd><span style="display:inline;color:inherit;font-weight:600;font-size:1rem" data-i18n="cred_edu_v">Zagazig University</span><span data-i18n="cred_edu_s">Commerce, English Track</span></dd></div>
@@ -557,7 +559,7 @@ footer .f-name{font-family:var(--disp);font-weight:700;color:var(--muted)}
     <div class="cs-bar-in">
       <button type="button" class="cs-back" id="csBack">
         <svg class="flip-rtl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        <span data-i18n="cs_back">All projects</span>
+        <span data-i18n="cs_back">Selected work</span>
       </button>
       <span class="cs-count num" id="csCount"></span>
       <span class="spacer"></span>
@@ -592,18 +594,18 @@ en:{
   reach_me:"Reach me",
   ov_label:"Overview · Egypt",
   ov_h1:'Data Analyst &amp; <span class="hl">BI Developer</span>',
-  ov_lead:'I turn raw data into <b>clear decisions</b> with Excel, Power&nbsp;BI, Python and SQL — dashboards and analysis built around the question your business is asking.',
-  ov_cta_projects:"Open the projects", ov_cta_services:"See services",
-  kpi1_label:"Projects shown", kpi1_sub:"Full case studies below",
-  kpi2_label:"Core tools",
+  ov_lead:'I turn raw data into <b>clear decisions</b> with Excel, Power&nbsp;BI, Python and SQL — <b>30+ projects</b> built around the question your business is asking.',
+  ov_cta_projects:"See selected work", ov_cta_services:"See services",
+  kpi1_label:"Projects built",
+  kpi2_label:"Selected case studies", kpi2_sub:"Shown here in full",
   kpi3_label:"Based in", kpi3_value:"Egypt", kpi3_sub:"Local & remote work",
   kpi4_label:"Status", kpi4_value:"Open", kpi4_sub:"Freelance projects & collaboration",
   how_title:"How I work", how_sub:"Every project follows the same three steps.",
   step1_t:"Ask the question", step1_p:"Start with the decision to be made.",
   step2_t:"Analyse the data", step2_p:"Clean, query and explore until the pattern is clear.",
   step3_t:"Decide with clarity", step3_p:"A dashboard or report that answers at a glance.",
-  proj_label:"Projects", proj_title:"Case studies",
-  proj_intro:"Open any project to read its full case study here — the question, the data, the approach, the key findings and the recommendation.",
+  proj_label:"Selected work", proj_title:"Selected case studies",
+  proj_intro:"A selection from 30+ projects — more work available on request. Open any project to read its full case study here: the question, the data, the approach, the key findings and the recommendation.",
   serv_label:"Services", serv_title:"How I can help",
   serv_intro:"Tell me the question your business is asking — I'll bring back an answer your team can use.",
   s1_t:"Power BI dashboards for decisions",
@@ -619,7 +621,7 @@ en:{
   about_label:"About", about_title:"Business first, tools second",
   about_big:'I\'m a data analyst who starts with the <span class="hl">business question</span> — the charts come second.',
   about_p1:"From cleaning a messy spreadsheet to building a dashboard people actually enjoy reading, my work has one goal: answers you can act on. My commerce background means I read numbers the way a manager does — looking for the decision hiding inside them.",
-  about_p2:"I'm based in Egypt and open to freelance projects and collaboration.",
+  about_p2:"The case studies above are a selection from my work — more is available on request. I'm based in Egypt and open to freelance projects and collaboration.",
   cred_edu_t:"Education", cred_edu_v:"Zagazig University", cred_edu_s:"Commerce, English Track",
   cred_base_t:"Based in", cred_base_v:"Egypt", cred_base_s:"Open to freelance work, local and remote",
   cred_focus_t:"Focus", cred_focus_v:"Data-driven business problem solving", cred_focus_s:"Dashboards designed for clarity and decision-making",
@@ -628,7 +630,7 @@ en:{
   contact_p:"Have a project in mind, or a dataset that isn't answering your questions? Message me on whichever channel suits you.",
   c_wa_s:"Fastest way to reach me", c_li_s:"Case studies and updates",
   footer_text:"Eslam Saleh · Data Analyst & BI Developer · Egypt",
-  cs_back:"All projects", cs_label:"Case study",
+  cs_back:"Selected work", cs_label:"Case study",
   cs_problem:"The problem", cs_data:"The data", cs_approach:"Approach & steps",
   cs_findings:"Key findings", cs_recommendation:"Recommendation",
   cs_tools:"Tools", cs_source:"Original LinkedIn post", cs_presentation:"Project presentation",
@@ -641,18 +643,18 @@ ar:{
   reach_me:"تواصل معي",
   ov_label:"نظرة عامة · مصر",
   ov_h1:'محلل بيانات ومطوّر <span class="hl">ذكاء أعمال</span>',
-  ov_lead:'أحوّل البيانات الخام إلى <b>قرارات واضحة</b> باستخدام Excel وPower&nbsp;BI وPython وSQL — لوحات متابعة وتحليلات مبنية حول السؤال الذي يطرحه عملك فعلًا.',
-  ov_cta_projects:"افتح المشاريع", ov_cta_services:"شاهد الخدمات",
-  kpi1_label:"مشروع معروض", kpi1_sub:"دراسات حالة كاملة بالأسفل",
-  kpi2_label:"أدوات أساسية",
+  ov_lead:'أحوّل البيانات الخام إلى <b>قرارات واضحة</b> باستخدام Excel وPower&nbsp;BI وPython وSQL — <b>أكثر من 30 مشروعًا</b> مبنيًا حول السؤال الذي يطرحه عملك فعلًا.',
+  ov_cta_projects:"شاهد الأعمال المختارة", ov_cta_services:"شاهد الخدمات",
+  kpi1_label:"مشاريع منجزة",
+  kpi2_label:"دراسات حالة مختارة", kpi2_sub:"معروضة هنا كاملة",
   kpi3_label:"المقر", kpi3_value:"مصر", kpi3_sub:"عمل محلي وعن بُعد",
   kpi4_label:"الحالة", kpi4_value:"متاح", kpi4_sub:"مشاريع حرة وتعاون",
   how_title:"كيف أعمل", how_sub:"كل مشروع يمر بنفس الخطوات الثلاث.",
   step1_t:"اطرح السؤال", step1_p:"ابدأ من القرار المطلوب اتخاذه.",
   step2_t:"حلّل البيانات", step2_p:"نظّف واستعلم واستكشف حتى يتضح النمط.",
   step3_t:"قرّر بوضوح", step3_p:"لوحة متابعة أو تقرير يجيب من أول نظرة.",
-  proj_label:"المشاريع", proj_title:"دراسات حالة",
-  proj_intro:"افتح أي مشروع لقراءة دراسة الحالة كاملة هنا — السؤال، والبيانات، والمنهج، وأهم النتائج، والتوصية.",
+  proj_label:"أعمال مختارة", proj_title:"دراسات حالة مختارة",
+  proj_intro:"مختارات من أكثر من 30 مشروعًا — وأعمال أخرى متاحة عند الطلب. افتح أي مشروع لقراءة دراسة الحالة كاملة هنا: السؤال، والبيانات، والمنهج، وأهم النتائج، والتوصية.",
   serv_label:"الخدمات", serv_title:"كيف أستطيع مساعدتك",
   serv_intro:"قل لي السؤال الذي يطرحه عملك — وسأعود إليك بإجابة يستطيع فريقك استخدامها.",
   s1_t:"لوحات Power BI لاتخاذ القرار",
@@ -668,7 +670,7 @@ ar:{
   about_label:"عني", about_title:"العمل أولًا، والأدوات ثانيًا",
   about_big:'أنا محلل بيانات أبدأ من <span class="hl">سؤال العمل</span> — والرسوم تأتي بعد ذلك.',
   about_p1:"من تنظيف جدول بيانات فوضوي إلى بناء لوحة متابعة يستمتع الناس بقراءتها فعلًا، لعملي هدف واحد: إجابات تستطيع التصرف بناءً عليها. وخلفيتي في التجارة تعني أنني أقرأ الأرقام كما يقرأها المدير — باحثًا عن القرار المختبئ داخلها.",
-  about_p2:"أقيم في مصر ومتاح للمشاريع الحرة والتعاون.",
+  about_p2:"دراسات الحالة المعروضة أعلاه مختارات من أعمالي، والمزيد متاح عند الطلب. أقيم في مصر ومتاح للمشاريع الحرة والتعاون.",
   cred_edu_t:"التعليم", cred_edu_v:"جامعة الزقازيق", cred_edu_s:"تجارة، شعبة اللغة الإنجليزية",
   cred_base_t:"المقر", cred_base_v:"مصر", cred_base_s:"متاح للعمل الحر محليًا وعن بُعد",
   cred_focus_t:"التركيز", cred_focus_v:"حل مشكلات العمل بالبيانات", cred_focus_s:"لوحات مصممة للوضوح واتخاذ القرار",
@@ -677,7 +679,7 @@ ar:{
   contact_p:"عندك مشروع في بالك، أو بيانات لا تجيب عن أسئلتك؟ راسلني على القناة التي تناسبك.",
   c_wa_s:"أسرع طريقة للوصول إليّ", c_li_s:"دراسات حالة وتحديثات",
   footer_text:"إسلام صالح · محلل بيانات ومطوّر ذكاء أعمال · مصر",
-  cs_back:"كل المشاريع", cs_label:"دراسة حالة",
+  cs_back:"الأعمال المختارة", cs_label:"دراسة حالة",
   cs_problem:"المشكلة / السؤال", cs_data:"البيانات", cs_approach:"المنهج والخطوات",
   cs_findings:"أهم النتائج", cs_recommendation:"التوصية",
   cs_tools:"الأدوات", cs_source:"منشور LinkedIn الأصلي", cs_presentation:"عرض المشروع",
@@ -1049,7 +1051,7 @@ var PROJECTS = [
     var p = PROJECTS[current];
     var prev = PROJECTS[(current - 1 + PROJECTS.length) % PROJECTS.length];
     var next = PROJECTS[(current + 1) % PROJECTS.length];
-    csCount.textContent = pad(current + 1) + " / " + pad(PROJECTS.length);
+    csCount.textContent = t("cs_label") + " " + pad(current + 1);
     document.getElementById("csPrev").setAttribute("aria-label", t("cs_prev") + ": " + prev.title[lang]);
     document.getElementById("csNext").setAttribute("aria-label", t("cs_next") + ": " + next.title[lang]);
 
@@ -1063,7 +1065,7 @@ var PROJECTS = [
     if (p.file) links += '<a class="cs-src" href="' + p.file + '" target="_blank" rel="noopener">' + t("cs_presentation") + " " + arrow + "</a>";
 
     csContent.innerHTML =
-      '<p class="label">' + t("cs_label") + " · " + pad(current + 1) + " / " + pad(PROJECTS.length) + "</p>" +
+      '<p class="label">' + t("cs_label") + " " + pad(current + 1) + "</p>" +
       '<h2 id="csTitle">' + p.title[lang] + "</h2>" +
       '<p class="cs-question">' + p.question[lang] + "</p>" +
       '<div class="cs-shot"><img src="' + p.img + '" alt="' + p.title[lang] + '"></div>' +
